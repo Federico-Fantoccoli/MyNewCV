@@ -2,7 +2,7 @@
 
 LATEXMK = latexmk
 
-# Build build/cv.pdf
+# Build cv.pdf (temporary files go to build/)
 cv:
 	$(LATEXMK)
 
@@ -14,6 +14,6 @@ watch:
 clean:
 	$(LATEXMK) -c
 
-# Remove everything that was generated, including the PDF
+# Remove everything that was generated, including cv.pdf
 distclean:
 	$(LATEXMK) -C

@@ -2,6 +2,8 @@
 
 LaTeX source of my CV, typeset with the [Awesome CV](https://github.com/posquit0/Awesome-CV) class.
 
+**📄 [Read the CV (PDF)](cv.pdf)**
+
 ## Build
 
 Requirements: a TeX Live (or MacTeX) installation with `lualatex` and `latexmk`.
@@ -10,12 +12,21 @@ The Roboto and Source Sans 3 fonts ship with TeX Live.
 Run from the repository root:
 
 ```sh
-latexmk          # builds build/cv.pdf   (same as: make)
+latexmk          # builds cv.pdf         (same as: make)
 latexmk -pvc     # rebuilds automatically every time you save (same as: make watch)
 latexmk -c       # removes auxiliary files, keeps the PDF (same as: make clean)
 ```
 
-The PDF is always written to `build/cv.pdf`. The `build/` folder is ignored by git.
+The PDF is written to `cv.pdf`, next to `cv.tex`, and is committed to the repository so
+it can be read on GitHub. Logs and temporary files go to `build/`, which git ignores.
+After editing, rebuild before committing so the uploaded `cv.pdf` is up to date:
+
+```sh
+latexmk
+git add -A
+git commit -m "Update CV"
+git push
+```
 
 **VS Code:** install the recommended *LaTeX Workshop* extension, open `cv.tex` and save.
 The PDF rebuilds on save; open it with *View LaTeX PDF* (it updates live).

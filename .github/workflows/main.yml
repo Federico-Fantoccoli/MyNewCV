@@ -31,6 +31,6 @@ jobs:
       with:
         name: cv
         path: |
-          build/cv.pdf
+          cv.pdf
           build/cv.log
         if-no-files-found: error
