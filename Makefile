@@ -1,20 +1,19 @@
-.PHONY: examples resume.pdf cv.pdf coverletter.pdf test clean distclean
+.PHONY: cv watch clean distclean
 
 LATEXMK = latexmk
-PYTHON = python3
 
-examples:
+# Build build/cv.pdf
+cv:
 	$(LATEXMK)
 
-resume.pdf cv.pdf coverletter.pdf:
-	$(LATEXMK) examples/$(@:.pdf=.tex)
+# Rebuild automatically every time a file is saved (Ctrl+C to stop)
+watch:
+	$(LATEXMK) -pvc
 
-test: examples
-	$(LATEXMK) -outdir=build/tests tests/fixtures/*.tex
-	$(PYTHON) tests/check_pdfs.py
-
+# Remove auxiliary files, keep the PDF
 clean:
 	$(LATEXMK) -c
 
+# Remove everything that was generated, including the PDF
 distclean:
 	$(LATEXMK) -C

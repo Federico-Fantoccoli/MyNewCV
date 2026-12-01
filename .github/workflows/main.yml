@@ -1,8 +1,11 @@
-name: Compile PDFs
+name: Build CV
 
+# Compiles cv.tex on every push and attaches the PDF to the workflow run
+# (Actions tab -> latest run -> Artifacts -> "cv").
 on:
   push: {}
   pull_request: {}
+  workflow_dispatch: {}
 
 permissions:
   contents: read
@@ -18,19 +21,16 @@ jobs:
     - name: Build TeX environment
       run: docker build --tag awesome-cv .
 
-    - name: Compile and check PDFs
+    - name: Compile CV
       run: |
         docker run --rm --user "$(id -u):$(id -g)" \
-          --volume "$PWD:/doc" awesome-cv make test
+          --volume "$PWD:/doc" awesome-cv make
 
     - uses: actions/upload-artifact@v7
       if: always()
       with:
-        name: examples
+        name: cv
         path: |
-          build/*.pdf
-          build/*.log
-          build/tests/*.pdf
-          build/tests/*.log
-          build/quality/
+          build/cv.pdf
+          build/cv.log
         if-no-files-found: error

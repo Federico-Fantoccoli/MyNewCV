@@ -1,0 +1,139 @@
+%!TEX TS-program = lualatex
+%!TEX encoding = UTF-8 Unicode
+%-------------------------------------------------------------------------------
+% Curriculum Vitae of Federico Fantoccoli
+%
+% Typeset with the Awesome CV class by Claud D. Park
+% (https://github.com/posquit0/Awesome-CV), licensed under LPPL v1.3c.
+%
+% Build from the repository root with:   latexmk        ->  build/cv.pdf
+% Rebuild automatically while editing:   latexmk -pvc
+%
+% This file holds the layout, the header and the order of the sections.
+% The content of each section lives in its own file in sections/.
+%-------------------------------------------------------------------------------
+
+
+%-------------------------------------------------------------------------------
+% PAGE AND COLOURS
+%-------------------------------------------------------------------------------
+% A4 paper; use 'letterpaper' for US Letter
+\documentclass[11pt, a4paper]{awesome-cv}
+
+% Page margins
+\geometry{left=1.4cm, top=.8cm, right=1.4cm, bottom=1.8cm, footskip=.5cm}
+
+% Accent colour, used for section titles, locations and the position line.
+% Any HTML hex code works. Current: dark green.
+%   Other ideas: 0B4F82 (deep blue, as in my Europass CV), 0F4C3A (darker,
+%   bluish green), 2E7D32 (brighter green)
+% Built-in alternatives (use \colorlet{awesome}{awesome-skyblue} etc.):
+%   awesome-emerald, awesome-skyblue, awesome-red, awesome-pink,
+%   awesome-orange, awesome-nephritis, awesome-concrete, awesome-darknight
+\definecolor{awesome}{HTML}{1B5E20}
+
+% true: the first letters of each section title use the accent colour
+\setbool{acvSectionColorHighlight}{true}
+
+% Normal word spacing after full stops (e.g. "Prof. Sesana", "Oct. 2025")
+\frenchspacing
+
+% Provides \needspace (see the CONTENT part below)
+\usepackage{needspace}
+
+% Never leave a section title alone at the bottom of a page: if there is no
+% room for the title plus a few lines, the section starts on the next page.
+\pretocmd{\cvsection}{\needspace{5\baselineskip}}{}{}
+
+% Contact-line separator. If the line is too long and wraps, the "|" vanishes
+% at the line break instead of being left dangling at the end of a line.
+\renewcommand{\acvHeaderSocialSep}{%
+  \discretionary{}{}{\hbox{\BeginAccSupp{ActualText={}}\kern1em\textbar\kern1em\EndAccSupp{}}}}
+
+% Text (e.g. a paper title) that links to a web page, followed by a small
+% "external link" icon so the reader knows it is clickable.
+% Usage: \weblink{<url>}{<title>}
+\newcommand{\weblink}[2]{\href{#1}{#2~%
+  \BeginAccSupp{ActualText={}}{\scriptsize\faArrowUpRightFromSquare}\EndAccSupp{}}}
+
+% Thin divider that splits the entries of one section into groups, with an
+% optional small label (e.g. talks vs. outreach). Put it between two \cventry.
+% Usage: \cvdivider{Outreach}   or, for a plain line,   \cvdivider{}
+\newcommand{\cvdivider}[1]{%
+  \par\vspace{1.2mm}%
+  \noindent\makebox[\textwidth][l]{%
+    \ifstrempty{#1}{}{%
+      {\fontsize{8pt}{1em}\bodyfont\addfontfeatures{LetterSpace=6}\scshape\color{awesome}#1}%
+      \hspace{2.5mm}}%
+    {\color{lighttext}\leaders\hrule height 2.4pt depth -2pt\hfill}}%
+  \par\vspace{2.6mm}%
+}
+
+
+%-------------------------------------------------------------------------------
+% PERSONAL INFORMATION
+% Comment out (with %) any line you do not want to show in the header.
+%-------------------------------------------------------------------------------
+% Photo options: circle|rectangle, edge|noedge, left|right
+\photo[circle,noedge,left]{photo.png}
+
+\name{Federico}{Fantoccoli}
+\position{PhD Student{\enskip\cdotp\enskip}Gravitational-Wave Physics}
+\address{Max Planck Institute for Gravitational Physics, Am Mühlenberg 1, 14476 Potsdam, Germany}
+% \address{Straße zum Löwen 25, 14109 Berlin, Germany}
+
+% Contact line. The class prints these in a fixed order:
+% mobile | email | date of birth | homepage | ... | extrainfo
+\mobile{+39 348 270 7285}
+\email{federico.fantoccoli@aei.mpg.de}
+% \email{federico.fantoccoli@gmail.com}
+\homepage{https://www.aei.mpg.de/person/149858}
+% Date of birth and nationality go in \extrainfo so they come last, after
+% the homepage. (\dateofbirth{...} also exists but prints before the homepage.)
+\extrainfo{%
+  \faAlt{Date of birth: 18 February 2002}{\faCakeCandles}{18 February 2002}%
+  \acvHeaderSocialSep
+  \faAlt{Nationality: Italian}{\faPassport}{Italian}}
+
+% More header fields supported by the class (uncomment and fill in to use):
+% \orcid{0000-0000-0000-0000}
+% \googlescholar{scholar-user-id}{}
+% \github{github-username}
+% \linkedin{linkedin-username}
+
+
+%-------------------------------------------------------------------------------
+\begin{document}
+
+% Header; the optional argument sets the text alignment (L, C or R)
+\makecvheader[L]
+
+% Footer: {left}{centre}{right}
+\makecvfooter
+  {\today}
+  {Federico Fantoccoli~~~·~~~Curriculum Vitae}
+  {\thepage}
+
+
+%-------------------------------------------------------------------------------
+% CONTENT
+% Each section is a separate file. Reorder these lines to reorder the CV,
+% or put a % in front of a line to hide that section.
+%
+% \needspace{<height>} starts a new page if less than <height> is left on the
+% current one, so a section does not begin at the very bottom of a page.
+%-------------------------------------------------------------------------------
+\input{sections/summary.tex}
+\input{sections/education.tex}
+\input{sections/research.tex}
+\needspace{7cm}
+\input{sections/publications.tex}
+\input{sections/talks.tex}
+\input{sections/teaching.tex}
+\input{sections/experience.tex}
+\input{sections/skills.tex}
+\input{sections/interests.tex}
+
+
+%-------------------------------------------------------------------------------
+\end{document}

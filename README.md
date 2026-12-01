@@ -1,181 +1,159 @@
-<h1 align="center">
-  <a href="https://github.com/posquit0/Awesome-CV" title="AwesomeCV Documentation">
-    <img alt="AwesomeCV" src="https://github.com/posquit0/Awesome-CV/raw/master/icon.png" width="200px" height="200px" />
-  </a>
-  <br />
-  Awesome CV
-</h1>
+# Federico Fantoccoli: Curriculum Vitae
 
-<p align="center">
-  LaTeX template for your outstanding job application
-</p>
+LaTeX source of my CV, typeset with the [Awesome CV](https://github.com/posquit0/Awesome-CV) class.
 
-<div align="center">
-  <a href="https://www.paypal.me/posquit0">
-    <img alt="Donate" src="https://img.shields.io/badge/Donate-PayPal-blue.svg" />
-  </a>
-  <a href="https://github.com/posquit0/Awesome-CV/actions/workflows/main.yml">
-    <img alt="GitHub Actions" src="https://github.com/posquit0/Awesome-CV/actions/workflows/main.yml/badge.svg" />
-  </a>
-  <a href="https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/resume.pdf">
-    <img alt="Example Resume" src="https://img.shields.io/badge/resume-pdf-green.svg" />
-  </a>
-  <a href="https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/cv.pdf">
-    <img alt="Example CV" src="https://img.shields.io/badge/cv-pdf-green.svg" />
-  </a>
-  <a href="https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/coverletter.pdf">
-    <img alt="Example Coverletter" src="https://img.shields.io/badge/coverletter-pdf-green.svg" />
-  </a>
-</div>
+## Build
 
-<br />
+Requirements: a TeX Live (or MacTeX) installation with `lualatex` and `latexmk`.
+The Roboto and Source Sans 3 fonts ship with TeX Live.
 
-## What is Awesome CV?
+Run from the repository root:
 
-**Awesome CV** is LaTeX template for a **CV(Curriculum Vitae)**, **Résumé** or **Cover Letter** inspired by [Fancy CV](https://www.sharelatex.com/templates/cv-or-resume/fancy-cv). It is easy to customize your own template, especially since it is really written by a clean, semantic markup.
-
-
-## Donate
-
-Please help keep this project alive! Donations are welcome and will go towards further development of this project.
-
-    PayPal: paypal.me/posquit0
-
-*Thank you for your support!*
-
-## Preview
-
-#### Résumé
-
-You can see [PDF](https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/resume.pdf)
-
-| Page. 1 | Page. 2 |
-|:---:|:---:|
-| [![Résumé](https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/resume-0.png)](https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/resume.pdf)  | [![Résumé](https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/resume-1.png)](https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/resume.pdf) |
-
-#### Cover Letter
-
-You can see [PDF](https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/coverletter.pdf)
-
-| Without Sections | With Sections |
-|:---:|:---:|
-| [![Cover Letter(Traditional)](https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/coverletter-0.png)](https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/coverletter.pdf)  | [![Cover Letter(Awesome)](https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/coverletter-1.png)](https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/coverletter.pdf) |
-
-
-## Quick Start
-
-* [**Edit Résumé on OverLeaf.com**](https://www.overleaf.com/latex/templates/awesome-cv/tvmzpvdjfqxp)
-* [**Edit Cover Letter on OverLeaf.com**](https://www.overleaf.com/latex/templates/awesome-cv-cover-letter/pfzzjspkthbk)
-
-**_Note:_ These gallery templates may contain older source code. For this repository's version, upload its files and follow the Overleaf instructions below.**
-
-
-## How to Use
-
-#### Requirements
-
-Awesome CV uses **LuaLaTeX with HarfBuzz**, driven by **latexmk**. XeLaTeX and pdfLaTeX are not supported by this version of the class.
-
-Install a current full [TeX Live](https://tug.org/texlive/) distribution (or [MacTeX](https://tug.org/mactex/) on macOS), including `lualatex`, `latexmk`, and `fontawesome6`. TeX Live 2026 is the recommended starting point. `latexmk` also requires Perl, which is included with TeX Live on Windows. Make is optional.
-
-Install the **Source Sans 3** and **Roboto** font families, including Regular, Italic, Bold, Bold Italic, Light, and Light Italic. Use the static desktop OTF/TTF fonts from [Source Sans 3](https://github.com/adobe-fonts/source-sans/releases) and [Roboto](https://github.com/googlefonts/roboto/releases); installing only a variable font may not provide the named faces required by the class. Fonts must be visible to LuaLaTeX under these family names. After installing fonts, run `luaotfload-tool --update` if they are not found.
-
-Alternatively, place the static font files in the repository root. The included [luaotfload.conf](luaotfload.conf) enables discovery of fonts in the working directory, including files uploaded to Overleaf.
-
-The [Dockerfile](Dockerfile) provides TeX Live and the required fonts together. It is also used by CI, so Docker is the reference environment for reproducing builds locally.
-
-#### Usage
-
-Run commands from the **repository root**, where `latexmkrc` and `awesome-cv.cls` are located. Paths in the examples are relative to this directory.
-
-```bash
-latexmk
+```sh
+latexmk          # builds build/cv.pdf   (same as: make)
+latexmk -pvc     # rebuilds automatically every time you save (same as: make watch)
+latexmk -c       # removes auxiliary files, keeps the PDF (same as: make clean)
 ```
 
-This builds the cover letter, CV, and résumé into `build/coverletter.pdf`, `build/cv.pdf`, and `build/resume.pdf`. `make` runs the same command. Generated PDFs, logs, and SyncTeX files stay in `build/`; the committed PDFs in `examples/` are previews and are not overwritten.
+The PDF is always written to `build/cv.pdf`. The `build/` folder is ignored by git.
 
-To build one document, or rebuild it automatically while editing:
+**VS Code:** install the recommended *LaTeX Workshop* extension, open `cv.tex` and save.
+The PDF rebuilds on save; open it with *View LaTeX PDF* (it updates live).
 
-```bash
-latexmk examples/resume.tex
-latexmk -pvc examples/resume.tex
+**GitHub:** every push runs `.github/workflows/main.yml`, which builds the CV in Docker
+and attaches `cv.pdf` to the run (*Actions* tab → latest run → *Artifacts*).
+
+## Files
+
+| File | What it contains |
+| --- | --- |
+| `cv.tex` | Layout, accent colour, header (name, contacts, photo) and the order of the sections |
+| `sections/summary.tex` | About me |
+| `sections/education.tex` | Degrees |
+| `sections/research.tex` | Research projects (PhD, master's thesis, internship, …) |
+| `sections/publications.tex` | Papers (from INSPIRE-HEP) |
+| `sections/talks.tex` | Conferences and talks |
+| `sections/teaching.tex` | Teaching |
+| `sections/experience.tex` | Non-academic work |
+| `sections/skills.tex` | Skills and languages |
+| `sections/interests.tex` | Hobbies |
+| `photo.png` | Profile photo |
+| `awesome-cv.cls` | The class (style definitions). No need to edit it |
+
+## Editing by hand
+
+### Add an entry (education, research, talks, teaching, work)
+
+Copy an existing `\cventry` block in the relevant `sections/*.tex` file and change the
+five fields, always in this order:
+
+```latex
+  \cventry
+    {Postdoctoral Researcher}         % 1. role / degree: small caps, 2nd line, left
+    {Some Institute}                  % 2. title / institution: bold, 1st line, left
+    {City, Country}                   % 3. location: accent colour, 1st line, right
+    {Oct. 2028 -- Present}            % 4. dates: 2nd line, right
+    {
+      \begin{cvitems}                 % 5. bullet points (or just {} for none)
+        \item {First bullet.}
+        \item {Second bullet.}
+      \end{cvitems}
+    }
 ```
 
-The existing `make resume.pdf`, `make cv.pdf`, and `make coverletter.pdf` shortcuts also write to `build/`. For your own document, run `latexmk your-cv.tex` from the repository root; keep its input and image paths relative to that root.
+Entries appear in the order they are written, so put the newest first.
 
-The shared [latexmkrc](latexmkrc) selects LuaLaTeX, enables SyncTeX, stops on compilation errors, and lets latexmk rerun the compiler and track dependencies. Repeating a build without changes skips compilation.
+### Add a publication
 
-Use `make clean` (or `latexmk -c`) to remove the examples' auxiliary files while keeping their PDFs. Use `make distclean` (or `latexmk -C`) to remove the generated example PDFs as well. To clean a custom document, pass its filename, for example `latexmk -C your-cv.tex`.
+The list mirrors [my INSPIRE-HEP profile](https://inspirehep.net/authors/2842365).
+In `sections/publications.tex`, copy a block to the top of the list and adapt it.
+Wrap your own name in `\textbf{...}`. `\weblink{<url>}{<title>}` makes the title
+clickable and adds the small ↗ icon:
 
-#### Docker
-
-From the repository root, build the environment and compile:
-
-```bash
-docker build --tag awesome-cv .
-docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/doc" awesome-cv
+```latex
+  \cventry
+    {A.~Author, \textbf{F.~Fantoccoli}, B.~Author}                % authors
+    {\weblink{https://arxiv.org/abs/XXXX.XXXXX}{Title of the paper}}
+    {arXiv:XXXX.XXXXX}                     % preprint; once published: {Phys. Rev. D 115, 012345}
+    {2027}                                                        % year
+    {}
 ```
 
-These commands work in a POSIX shell, including WSL on Windows. In PowerShell:
+### Add a talk or poster
 
-```powershell
-docker build --tag awesome-cv .
-docker run --rm --volume "${PWD}:/doc" awesome-cv
+In `sections/talks.tex`, copy the template from the comment at the top of the file
+into the right group, newest first: research talks above the `\cvdivider{Outreach}`
+line, outreach below it. `\cvdivider{<label>}` draws a thin labelled line and works in
+any section; `\cvdivider{}` draws a plain line.
+
+```latex
+  \cventry
+    {Talk{\enskip\cdotp\enskip}Title of my talk}   % or Poster, Invited talk, ...
+    {Name of the Conference 2027}
+    {City, Country}
+    {Jun. 2027}
+    {}
 ```
 
-The image runs `make` by default. To build one document, append `latexmk examples/resume.tex` to `docker run`. Outputs are written to the host's `build/` directory. The image provides writable font and TeX caches for the non-root user used by the POSIX command and CI.
+### Add a skill or interest row
 
-The base image is pinned to a multi-platform digest, and additional Debian packages come from a dated snapshot. Rebuilding a checkout therefore uses the same TeX and font package sources. Native installations and Overleaf can differ from this baseline. CI uses Linux amd64; Docker on Apple Silicon uses the pinned arm64 image. To reproduce CI's architecture, add `--platform linux/amd64` to both Docker commands (emulation may be slower).
+```latex
+  \cvskill{Category}{Item one, item two, item three}
+```
 
-This pins the toolchain, not the bytes of every PDF: examples use `\today`, and PDF metadata can include build timestamps. See [the build environment guide](docs/build-environment.md) for version inspection and dependency updates.
+### Reorder, hide or add sections
 
-#### Editors and Overleaf
+At the bottom of `cv.tex`:
 
-For **VS Code**, open the repository root as the workspace and install the recommended **LaTeX Workshop** extension. The committed workspace settings run latexmk from that root, use `latexmkrc`, and locate PDF/SyncTeX output in `build/`. Open `examples/resume.tex`, `examples/cv.tex`, or `examples/coverletter.tex` and run **Build LaTeX project**. Compilation magic comments are disabled in this workspace so they cannot bypass the shared recipe.
+- Move `\input{sections/...}` lines to reorder sections.
+- Put `%` in front of a line to hide that section.
+- To add a section, copy a file in `sections/` (for example `teaching.tex` →
+  `awards.tex`), change `\cvsection{Teaching}` to the new title, edit the entries and
+  add `\input{sections/awards.tex}`.
+- If a section starts at the very bottom of a page, put `\needspace{7cm}` on the line
+  before its `\input` (as done for Publications). It then moves to the next page
+  whenever less than 7 cm is left.
 
-For other editors, configure `latexmk` as the build command with the repository root as its working directory. The examples' `TS-program` comments identify LuaLaTeX for editors that use them; the full build settings live in `latexmkrc`.
+### Header
 
-For **Overleaf**:
+All in `cv.tex`, under *PERSONAL INFORMATION*:
 
-1. Upload the repository contents, keeping `awesome-cv.cls`, `latexmkrc`, and `luaotfload.conf` at the project root and preserving the `examples/` directory.
-2. Copy the desired main file, such as `examples/resume.tex`, to `resume.tex` at the project root and select that copy as the **Main document**. Overleaf builds from the main file's directory, so a root-level main file keeps input, image, and configuration paths consistent.
-3. Select **LuaLaTeX** and a current available **TeX Live** version in the compiler settings. Overleaf manages its own output location.
-4. If the required font faces are unavailable, upload the static OTF/TTF files at the project root. `luaotfload.conf` lets LuaLaTeX discover their family names. Overleaf's environment is managed separately from the Docker image.
+- Comment a line out with `%` to remove it, for example the date of birth or the photo.
+- Switch to the home address or the personal email by swapping which `\address` /
+  `\email` line is commented out.
+- Ready to uncomment: `\orcid{...}`, `\googlescholar{...}{}`, `\github{...}`,
+  `\linkedin{...}`.
+- Photo: replace `photo.png` (square image). Options in `\photo[...]`:
+  `circle`/`rectangle`, `edge`/`noedge`, `left`/`right`.
+- `\makecvheader[L]` aligns the header text left. Use `C` or `R` for centre/right.
 
-The root `awesome-cv.cls` is the source of truth. `examples/awesome-cv.cls` is a convenience symlink to it; it is not a second class to edit. If a ZIP tool or Windows checkout turns that symlink into a text file, omit the example-directory copy and keep the real class at the project root.
+### Colour
 
-#### Contributing
+The accent is dark green. Change `\definecolor{awesome}{HTML}{1B5E20}` in `cv.tex`
+to any hex colour (for example `0B4F82` for the Europass blue), or use a
+built-in one: `\colorlet{awesome}{awesome-skyblue}` (also `awesome-emerald`,
+`awesome-red`, `awesome-pink`, `awesome-orange`, `awesome-nephritis`,
+`awesome-concrete`, `awesome-darknight`).
 
-Run `make test` before submitting changes. The Docker image includes the PDF inspection dependency; append `make test` to the Docker command above to run the same checks as CI. The suite checks page counts, text extraction, links, embedded fonts, compiler font warnings, and focused layout regressions. See [the test guide](tests/README.md) for native prerequisites and coverage.
+### LaTeX gotchas
 
-CI uploads PDFs, compiler logs, a JSON report, and page images from `build/` for review, including available diagnostics after a failure. Check the page images for layout changes; automated checks do not cover every visual detail. When changing build settings, keep `latexmkrc`, the editor configuration, the Dockerfile, and these instructions aligned.
+| To get | Write |
+| --- | --- |
+| `&`, `%`, `_`, `#`, `$` | `\&`, `\%`, `\_`, `\#`, `\$` |
+| date range dash (2024–2025) | `2024 -- 2025` |
+| *italic*, **bold** | `\textit{...}`, `\textbf{...}` |
+| link | `\href{https://...}{text}` |
+| non-breaking space (e.g. `F.~Fantoccoli`) | `~` |
+| accents (ü, é, à) | type them directly |
 
+A `%` starts a comment: everything after it on that line is ignored.
+If the build fails, the error and its line number are near the end of `build/cv.log`
+(search for lines starting with `!`).
 
-## Credit
+## Credits and licence
 
-[**LaTeX**](https://www.latex-project.org) is a fantastic typesetting program that a lot of people use these days, especially the math and computer science people in academia.
-
-[**FontAwesome6 LaTeX Package**](https://github.com/braniii/fontawesome) is a LaTeX package that provides access to the [Font Awesome 6](https://fontawesome.com/v6/icons) icon set.
-
-[**Roboto**](https://github.com/google/roboto) is the default font on Android and ChromeOS, and the recommended font for Google’s visual language, Material Design.
-
-[**Source Sans 3**](https://github.com/adobe-fonts/source-sans) is a set of OpenType fonts that have been designed to work well in user interface (UI) environments.
-
-
-## Contact
-
-You are free to take my `.tex` file and modify it to create your own resume. Please don't use my resume for anything else without my permission, though!
-
-If you have any questions, feel free to join me at [`#posquit0` on Freenode](irc://irc.freenode.net/posquit0) and ask away. Click [here](https://kiwiirc.com/client/irc.freenode.net/posquit0) to connect.
-
-Good luck!
-
-
-## Maintainers
-- [posquit0](https://github.com/posquit0)
-- [OJFord](https://github.com/OJFord)
-
-
-## See Also
-
-* [Awesome Identity](https://github.com/posquit0/hugo-awesome-identity) - A single-page Hugo theme to introduce yourself.
+The Awesome CV class (`awesome-cv.cls`) is by [Claud D. Park](https://github.com/posquit0)
+and contributors, distributed under the LaTeX Project Public License v1.3c (see
+[LICENCE](LICENCE)). Fonts: [Roboto](https://github.com/googlefonts/roboto),
+[Source Sans 3](https://github.com/adobe-fonts/source-sans) and
+[Font Awesome 6](https://fontawesome.com) via the `fontawesome6` package.
